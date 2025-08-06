@@ -2,6 +2,7 @@ import { createRouter, createRootRoute, createRoute, Outlet } from "@tanstack/re
 
 import Welcome from '../Welcome';
 import Home from '../Home';
+import Contact from '../Contact';
 import RootLayout from "../layout/RootLayout";
 
 const rootRoute = createRootRoute({
@@ -20,7 +21,13 @@ const homeRoute = createRoute({
     component : Home,
 })
 
-const routeTree = rootRoute.addChildren([welcomeRoute, homeRoute])
+const contactRoute = createRoute({
+  path : '/contact',
+  getParentRoute : () => rootRoute,
+  component : () => Contact,
+})
+
+const routeTree = rootRoute.addChildren([welcomeRoute, homeRoute, contactRoute])
 
 export const router = createRouter({routeTree})
 
